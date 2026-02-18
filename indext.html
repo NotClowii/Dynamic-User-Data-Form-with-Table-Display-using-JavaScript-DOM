@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Registration Form</title>
+    <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ffffff;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  h1 {
+    text-align: center;
+    color: 5a0000;
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+  }
+
+  .content-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+
+  .form-container,
+  .table-container {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(90, 0, 0, 0.4);
+  }
+
+  .form-container {
+    flex: 0 0 400px;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    flex: 1;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 8px;
+    color: #5a0000;
+    font-weight: 600;
+    font-size: 14px;
+  }
+
+  input,
+  select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #8b0000;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s ease;
+  }
+
+  input:focus,
+  select:focus {
+    outline: none;
+    border-color: #5a0000;
+    box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.15);
+  }
+
+  .btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(139, 0, 0, 0.4);
+  }
+
+  .btn-submit:active {
+    transform: translateY(0);
+  }
+
+  .error-message {
+    background: #ffe5e5;
+    color: #8b0000;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 4px solid #8b0000;
+    display: none;
+  }
+
+  .error-message.show {
+    display: block;
+  }
+
+  h2 {
+    color: #5a0000;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    background: linear-gradient(135deg, #8b0000 0%, #5a0000 100%);
+    color: white;
+    padding: 15px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    color: #333;
+  }
+
+  tr:hover {
+    background: #fff5f5;
+  }
+
+  .no-data {
+    text-align: center;
+    padding: 40px;
+    color: #8b0000;
+    font-style: italic;
+  }
+
+  @media (max-width: 1024px) {
+    .content-wrapper {
+      flex-direction: column;
+    }
+
+    .form-container {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 768px) {
+    h1 {
+      font-size: 2rem;
+    }
+
+    .form-container,
+    .table-container {
+      padding: 20px;
+    }
+
+    table {
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      padding: 10px;
+    }
+  }
+</style>
+
+  </head>
+  <body>
+    <div class="container">
+      <h1>User Registration</h1>
+
+      <div class="content-wrapper">
+        <div class="form-container">
+          <div class="error-message" id="errorMessage"></div>
+
+          <form id="userForm">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="Enter first name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Enter last name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="age">Age</label>
+              <input
+                type="number"
+                id="age"
+                name="age"
+                placeholder="Enter age"
+                min="1"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender">
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit</button>
+          </form>
+        </div>
+
+        <div class="table-container">
+          <h2 style="margin-bottom: 20px; color: #333">Registered Users</h2>
+          <table id="userTable">
+            <thead>
+              <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <tr>
+                <td colspan="4" class="no-data">No users registered yet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const form = document.getElementById("userForm");
+      const errorMessage = document.getElementById("errorMessage");
+      const tableBody = document.getElementById("tableBody");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        // Get form values
+        const firstName = document.getElementById("firstName").value.trim();
+        const lastName = document.getElementById("lastName").value.trim();
+        const age = document.getElementById("age").value.trim();
+        const gender = document.getElementById("gender").value;
+
+        // Validation
+        if (!firstName || !lastName || !age || !gender) {
+          showError("Please fill in all fields");
+          return;
+        }
+
+        if (age <= 0) {
+          showError("Age must be greater than 0");
+          return;
+        }
+
+        // Clear error message
+        errorMessage.classList.remove("show");
+
+        // Add to table
+        addRowToTable(firstName, lastName, age, gender);
+
+        // Clear form
+        form.reset();
+      });
+
+      function showError(message) {
+        errorMessage.textContent = message;
+        errorMessage.classList.add("show");
+      }
+
+      function addRowToTable(firstName, lastName, age, gender) {
+        // Remove "no data" message if it exists
+        const noDataRow = tableBody.querySelector(".no-data");
+        if (noDataRow) {
+          tableBody.innerHTML = "";
+        }
+
+        // Create new row
+        const row = document.createElement("tr");
+        row.innerHTML = `
+                <td>${firstName}</td>
+                <td>${lastName}</td>
+                <td>${age}</td>
+                <td>${gender}</td>
+            `;
+
+        tableBody.appendChild(row);
+      }
+    </script>
+  </body>
+</html>
