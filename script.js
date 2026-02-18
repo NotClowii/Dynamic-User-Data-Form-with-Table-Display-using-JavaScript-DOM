@@ -1,3 +1,3 @@
 let title = document.getElementById(".title");
-title.innerHTML = "Hello Juswa";
+title.innerHTML = "Hello!";
 console.log(title);
